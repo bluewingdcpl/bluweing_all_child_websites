@@ -61,6 +61,23 @@
 ]}
 </script>
 <!-- /layout:schema -->
+<style>
+.pfil{--accent:#34446F;border:1px solid var(--line);border-radius:var(--r);background:#F7F8FA;margin-bottom:clamp(32px,4vw,52px)}
+.pfil__r{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:14px;padding:16px 20px}
+.pfil__r+.pfil__r{border-top:1px solid var(--line)}
+.pfil__l{font-family:var(--f-mono);font-size:var(--fs-lbl);letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
+.pfil .ptabs,.pfil .pstat__g{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;background:none;border-radius:0}
+.pfil .ptab,.pfil .pstat__b{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);font-size:var(--fs-sm);font-weight:600;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.pfil .ptab:hover,.pfil .pstat__b:hover{border-color:var(--accent);background:var(--paper)}
+.pfil .ptab span,.pfil .pstat__b span{font-family:var(--f-mono);font-size:var(--fs-lbl);font-weight:400;color:var(--steel-2)}
+.pfil .ptab.is-on,.pfil .pstat__b.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pfil .ptab.is-on span,.pfil .pstat__b.is-on span{color:rgba(255,255,255,.7)}
+.pfil .pstat__b i{width:7px;height:7px;border-radius:50%;background:#2f9e63}
+.pfil .pstat__b.is-on i{background:#7ee0a8}
+@media (max-width:640px){.pfil__r{grid-template-columns:1fr;gap:10px;padding:14px 16px}}
+.pr__empty{grid-column:1/-1;color:var(--steel);padding:28px 0}
+.pr__empty a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -210,7 +227,7 @@
 </section>
 <section class="pr" style="background:var(--paper);color:var(--ink)">
 <div class="shell">
-<div class="ptabs rv"><a class="ptab" href="projects.html">All projects <span>37</span></a><a class="ptab" href="projects-industrial.html">Industrial <span>6</span></a><a class="ptab" href="projects-institutional.html">Institutional <span>7</span></a><a class="ptab" href="projects-hotels.html">Hotels <span>5</span></a><a class="ptab" href="projects-hospitals.html">Hospitals <span>2</span></a><a class="ptab is-on" href="projects-residential.html">Residential <span>14</span></a><a class="ptab" href="projects-commercial.html">Commercial <span>3</span></a></div>
+<div class="pfil rv"><div class="pfil__r"><span class="pfil__l">Sector</span><div class="ptabs"><a class="ptab" href="projects.html">All sectors <span>37</span></a><a class="ptab" href="projects-industrial.html">Industrial <span>6</span></a><a class="ptab" href="projects-institutional.html">Institutional <span>7</span></a><a class="ptab" href="projects-hotels.html">Hotels <span>5</span></a><a class="ptab" href="projects-hospitals.html">Hospitals <span>2</span></a><a class="ptab is-on" href="projects-residential.html">Residential <span>14</span></a><a class="ptab" href="projects-commercial.html">Commercial <span>3</span></a></div></div><div class="pfil__r" role="group" aria-label="Filter by project status"><span class="pfil__l">Status</span><div class="pstat__g"><a class="pstat__b is-on" data-st="" href="projects-residential.html" aria-pressed="true">All <span>14</span></a><a class="pstat__b" data-st="Ongoing" href="projects-residential.html?status=ongoing" aria-pressed="false"><i aria-hidden="true"></i>Ongoing <span>5</span></a><a class="pstat__b" data-st="Completed" href="projects-residential.html?status=completed" aria-pressed="false">Completed <span>9</span></a></div></div></div>
 
 <div class="pr__g pr__g--light" id="pr-grid" data-category="Residential"><a class="pj" href="/projects/money-plant-residency.html"><div class="pj__im"><span class="pj__st">Completed</span><img decoding="async" src="/assets/uploads/2026/11/money-plant-residency-1.webp" alt="Money Plant Residency — a BlueWing Group project" loading="lazy" width="640" height="480"></div><div class="pj__b"><h3>Money Plant Residency</h3><svg><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></div></a>
 <a class="pj" href="/projects/shivam-elegance.html"><div class="pj__im"><span class="pj__st">Completed</span><img decoding="async" src="/assets/uploads/2026/11/shivam-elegance-1.webp" alt="Shivam Elegance — a BlueWing Group project" loading="lazy" width="640" height="480"></div><div class="pj__b"><h3>Shivam Elegance</h3><svg><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></div></a>
@@ -228,67 +245,123 @@
 <a class="pj" href="/projects/the-ten.html"><div class="pj__im"><span class="pj__st">Completed</span><img decoding="async" src="/assets/uploads/2023/06/The-Ten_1.webp" alt="The Ten — a BlueWing Group project" loading="lazy" width="640" height="480"></div><div class="pj__b"><h3>The Ten</h3><svg><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></div></a></div>
 <script>
 (function(){
-  // Cards and tab numbers come from the admin data, so a project published or edited in the
-  // admin shows up here straight away. The cards already in the page are the fallback.
-  // data-category / data-status on the grid limit it to one category or status.
+  // Cards and counts come from the admin data, so a project published or edited in the admin
+  // shows up here straight away; the cards already in the page are the fallback.
+  // Two filters work together: the sector tabs (one page per sector) and the status switch
+  // (All / Ongoing / Completed). On a sector page the switch filters in place and keeps
+  // ?status= in the address; on the All / Ongoing / Completed pages it moves between those pages.
   var grid = document.getElementById('pr-grid');
   if (!grid) return;
-  var only = grid.getAttribute('data-category') ? { key: 'category', value: grid.getAttribute('data-category') }
-    : grid.getAttribute('data-status') ? { key: 'status', value: grid.getAttribute('data-status') } : null;
-  // which projects each tab counts
-  var TABS = {
-    'projects.html': null,
-    'projects-industrial.html': { key: 'category', value: 'Industrial' },
-    'projects-institutional.html': { key: 'category', value: 'Institutional' },
-    'projects-hotels.html': { key: 'category', value: 'Hotels' },
-    'projects-hospitals.html': { key: 'category', value: 'Hospitals' },
-    'projects-residential.html': { key: 'category', value: 'Residential' },
-    'projects-commercial.html': { key: 'category', value: 'Commercial' },
-    'projects-ongoing.html': { key: 'status', value: 'Ongoing' },
-    'projects-completed.html': { key: 'status', value: 'Completed' }
+  var pageCat = grid.getAttribute('data-category') || '';
+  var pageSt = grid.getAttribute('data-status') || '';
+  var STATUS_PAGE = { '': 'projects.html', 'Ongoing': 'projects-ongoing.html', 'Completed': 'projects-completed.html' };
+  var CAT_PAGE = {
+    'projects.html': '',
+    'projects-industrial.html': 'Industrial',
+    'projects-institutional.html': 'Institutional',
+    'projects-hotels.html': 'Hotels',
+    'projects-hospitals.html': 'Hospitals',
+    'projects-residential.html': 'Residential',
+    'projects-commercial.html': 'Commercial'
   };
+  var thisFile = 'projects.html';
+  Object.keys(CAT_PAGE).forEach(function(f){ if (CAT_PAGE[f] === pageCat) thisFile = f; });
+  var q = /[?&]status=(ongoing|completed)\b/i.exec(location.search);
+  var status = pageSt || (pageCat && q ? (q[1].toLowerCase() === 'ongoing' ? 'Ongoing' : 'Completed') : '');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ptab'));
+  tabs.forEach(function(t){ t.setAttribute('data-base', t.getAttribute('href').split('?')[0]); });
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.pstat__b'));
+  var data = null;
+
   function esc(s){
     return String(s || '').replace(/[&<>"']/g, function(c){
       return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
     });
   }
-  function matches(p, f){
-    return !f || (f.key === 'status' ? (p.status || 'Completed') : p.category) === f.value;
+  function stOf(p){ return p.status || 'Completed'; }
+  function match(p, cat, st){ return (!cat || p.category === cat) && (!st || stOf(p) === st); }
+  function withStatus(file, st){ return file + (st ? '?status=' + st.toLowerCase() : ''); }
+
+  // Tab and switch state, links and counts
+  function sync(){
+    tabs.forEach(function(t){
+      var cat = CAT_PAGE[t.getAttribute('data-base')];
+      if (cat === undefined) return;
+      t.setAttribute('href', cat === '' ? STATUS_PAGE[status] : withStatus(t.getAttribute('data-base'), status));
+      var on = cat === pageCat;
+      t.classList.toggle('is-on', on);
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+      var n = t.querySelector('span');
+      if (n && data) n.textContent = data.filter(function(p){ return match(p, cat, status); }).length;
+    });
+    btns.forEach(function(b){
+      var st = b.getAttribute('data-st');
+      var on = st === status;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('href', pageCat ? withStatus(thisFile, st) : STATUS_PAGE[st]);
+      var n = b.querySelector('span');
+      if (n && data) n.textContent = data.filter(function(p){ return match(p, pageCat, st); }).length;
+    });
   }
-  // what a card shows, to skip re-rendering when the cards in the page are already current
-  function sig(p){
-    return [p.slug, p.title, p.status || 'Completed', p.images && p.images[0] ? p.images[0].url : ''].join('|');
+
+  function card(p){
+    var img = p.images && p.images[0] ? p.images[0].url : '';
+    var statusClass = stOf(p) === 'Ongoing' ? ' pj__st--on' : '';
+    var href = '/projects/' + encodeURIComponent(p.slug) + '.html';
+    return '<a class="pj" href="' + esc(href) + '">' +
+      '<div class="pj__im"><span class="pj__st' + statusClass + '">' + esc(stOf(p)) + '</span>' +
+      (img ? '<img decoding="async" src="' + esc(img) + '" alt="' + esc(p.title) + ' — a BlueWing Group project" loading="lazy" width="640" height="480">' : '') +
+      '</div><div class="pj__b"><h3>' + esc(p.title) + '</h3><svg><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></div></a>';
   }
+  function empty(){
+    var what = (status ? status.toLowerCase() + ' ' : '') + (pageCat ? pageCat.toLowerCase() + ' ' : '');
+    return '<p class="pr__empty">No ' + esc(what) + 'projects to show right now. <a href="' + esc(thisFile) + '">See all ' +
+      esc(pageCat ? pageCat.toLowerCase() + ' ' : '') + 'projects</a></p>';
+  }
+  // what is on screen, so a refresh with the same cards does not flicker
   function shownSig(){
     return Array.prototype.map.call(grid.querySelectorAll('.pj'), function(a){
-      var img = a.querySelector('img');
-      return [decodeURIComponent(a.getAttribute('href').slice(1)), a.querySelector('h3').textContent,
-        a.querySelector('.pj__st').textContent, img ? img.getAttribute('src') : ''].join('|');
-    }).join('\n');
+      if (a.style.display === 'none') return '';
+      return a.getAttribute('href') + '|' + a.querySelector('.pj__st').textContent;
+    }).filter(Boolean).join('\n');
   }
-  function render(items) {
-    var published = items.filter(function(p){ return p.published !== false; });
-    document.querySelectorAll('.ptab').forEach(function(tab){
-      var f = TABS[tab.getAttribute('href')], n = tab.querySelector('span');
-      if (n && f !== undefined) n.textContent = published.filter(function(p){ return matches(p, f); }).length;
-    });
-    var list = published.filter(function(p){ return matches(p, only); });
-    if (list.map(sig).join('\n') === shownSig()) return;
+  function show(){
+    if (!data) {
+      // admin data not loaded yet: filter the cards already in the page
+      var shown = 0;
+      Array.prototype.forEach.call(grid.querySelectorAll('.pj'), function(a){
+        var ok = !status || a.querySelector('.pj__st').textContent.trim() === status;
+        a.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      return;
+    }
+    var list = data.filter(function(p){ return match(p, pageCat, status); });
+    var sig = list.map(function(p){ return '/projects/' + encodeURIComponent(p.slug) + '.html|' + stOf(p); }).join('\n');
+    if (list.length && sig === shownSig() && !grid.querySelector('.pr__empty')) return;
+    grid.style.transition = 'none';
     grid.style.opacity = '0';
-    grid.innerHTML = list.map(function(p){
-      var img = p.images && p.images[0] ? p.images[0].url : '';
-      var statusClass = p.status === 'Ongoing' ? ' pj__st--on' : '';
-      var href = '/projects/' + encodeURIComponent(p.slug) + '.html';
-      return '<a class="pj" href="' + esc(href) + '">' +
-        '<div class="pj__im"><span class="pj__st' + statusClass + '">' + esc(p.status || 'Completed') + '</span>' +
-        (img ? '<img decoding="async" src="' + esc(img) + '" alt="' + esc(p.title) + ' — a BlueWing Group project" loading="lazy" width="640" height="480">' : '') +
-        '</div><div class="pj__b"><h3>' + esc(p.title) + '</h3><svg><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></div></a>';
-    }).join('');
+    grid.innerHTML = list.length ? list.map(card).join('') : empty();
     requestAnimationFrame(function(){
       grid.style.transition = 'opacity .35s ease';
       grid.style.opacity = '1';
     });
   }
+
+  // On a sector page the switch filters in place
+  btns.forEach(function(b){
+    b.addEventListener('click', function(e){
+      if (!pageCat) return; // All / Ongoing / Completed are their own pages
+      e.preventDefault();
+      status = b.getAttribute('data-st');
+      try { history.replaceState(null, '', withStatus(thisFile, status)); } catch (err) {}
+      sync(); show();
+    });
+  });
+
+  sync(); show();
+
   var fallback = grid.children.length > 0;
   function load(attempt) {
     if (attempt === 0 && !fallback) {
@@ -299,7 +372,8 @@
       return r.json();
     }).then(function(items){
       if (!Array.isArray(items) || !items.length) throw new Error('empty');
-      render(items);
+      data = items.filter(function(p){ return p.published !== false; });
+      sync(); show();
     }).catch(function(){
       if (attempt < 3) {
         setTimeout(function(){ load(attempt + 1); }, 1000);
@@ -309,8 +383,7 @@
     });
   }
   load(0);
-  // If the browser restores this page from back/forward cache, force a
-  // fresh reload of the list instead of trusting whatever was frozen in it.
+  // If the browser restores this page from back/forward cache, reload the list.
   addEventListener('pageshow', function (e) {
     if (e.persisted) load(0);
   });
