@@ -120,12 +120,15 @@
     "title": "The Garden",
     "slug": "the-garden",
     "status": "Completed",
-    "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
+    "content": "",
     "category": "Residential",
     "tags": [],
     "images": [
       {
         "url": "/assets/uploads/2026/09/1789452241950-phs79x-cooming_soon-G7nWOIP2Do83qQqaaLsdTaULRCSB1i.png"
+      },
+      {
+        "url": "https://5wioayot3exdrxmz.public.blob.vercel-storage.com/uploads/1796228121365-vmq010-The_garden_site-1-64oIFSkFZMtP1vCbv8tF6fN1qMjQ2S.webp"
       }
     ],
     "photoCaption": "",
@@ -146,7 +149,7 @@
         ],
         [
           "Built up area in Sqft",
-          "54,000.00"
+          "52,300.00"
         ],
         [
           "Type of Project",
@@ -171,7 +174,8 @@
       ]
     },
     "date": "2026-09-15",
-    "published": false
+    "published": true,
+    "updated": "2026-12-02"
   },
   {
     "id": "mu2ah1vcmbs8y",
