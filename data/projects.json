@@ -1,15 +1,24 @@
 [
   {
     "id": "mu2ah1vd1uzov",
-    "title": "Boys Hostel Building",
+    "title": "Parul University - Vadodara",
     "slug": "boys-hostel-building",
     "status": "Completed",
-    "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
-    "category": "Residential",
+    "content": "<p>The Boys Hostel Building is designed to provide a modern, comfortable, and well-planned residential environment for students. With a focus on functionality, efficient space planning, and contemporary infrastructure, the development supports a vibrant campus living experience.</p>",
+    "category": "Institutional",
     "tags": [],
     "images": [
       {
-        "url": "/assets/uploads/2026/09/1789452241950-phs79x-cooming_soon-G7nWOIP2Do83qQqaaLsdTaULRCSB1i.png"
+        "url": "https://5wioayot3exdrxmz.public.blob.vercel-storage.com/uploads/1796233145070-7k3n79-Parul_University_Vadodara_site_-_2-BdqW0FQczMFR85x1Cd2KclQTc0rVgw.webp"
+      },
+      {
+        "url": "https://5wioayot3exdrxmz.public.blob.vercel-storage.com/uploads/1796233144019-laijh7-Parul_University_Vadodara_site_-_1-9hjzzw188JYfnCfMOS1YCAz3JkEXW7.webp"
+      },
+      {
+        "url": "https://5wioayot3exdrxmz.public.blob.vercel-storage.com/uploads/1796233146337-ef4on5-Parul_University_Vadodara_site_-_3-gz1gWTv1BQBHaC1S4KnvM4t9GYTCUH.webp"
+      },
+      {
+        "url": "https://5wioayot3exdrxmz.public.blob.vercel-storage.com/uploads/1796233147579-khu3lq-Parul_University_Vadodara_site_-_4-KxVPC1inOKkglBiWVjSEHb66iqsvsA.webp"
       }
     ],
     "photoCaption": "",
@@ -22,7 +31,7 @@
       "rows": [
         [
           "Description",
-          "G+7 Floor ( 2 Block)"
+          "G+7 Floors ( 2 Blocks)"
         ],
         [
           "Site location",
@@ -30,11 +39,11 @@
         ],
         [
           "Built up area in Sqft",
-          "241,466.00"
+          "237,000.00"
         ],
         [
           "Type of Project",
-          "Residential"
+          "Institutional"
         ],
         [
           "Date of Commencement of Works",
@@ -46,7 +55,7 @@
         ],
         [
           "Project Duration in Years",
-          "0.83"
+          "0.83 (9 months and 28 days)"
         ],
         [
           "Contract value in Cr",
@@ -55,7 +64,8 @@
       ]
     },
     "date": "2026-09-15",
-    "published": false
+    "published": true,
+    "updated": "2026-12-02"
   },
   {
     "id": "mu2ah1vdv6tqp",
