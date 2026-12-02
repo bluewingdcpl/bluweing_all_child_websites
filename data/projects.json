@@ -1307,12 +1307,12 @@
     "title": "The Address",
     "slug": "the-address",
     "status": "Ongoing",
-    "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
+    "content": "<p>The Address is envisioned as a prominent commercial development, featuring contemporary architecture and thoughtfully designed spaces. The project aims to create a dynamic business environment that combines functionality, accessibility, and modern infrastructure.</p>",
     "category": "Commercial",
     "tags": [],
     "images": [
       {
-        "url": "/assets/uploads/2026/09/1789452241950-phs79x-cooming_soon-G7nWOIP2Do83qQqaaLsdTaULRCSB1i.png"
+        "url": "https://5wioayot3exdrxmz.public.blob.vercel-storage.com/uploads/1796233729749-5xw5d3-The_Address_site_1-HoDVQkmqZmoeoGq7CUHnXl53OOQ7FZ.webp"
       }
     ],
     "photoCaption": "",
@@ -1329,11 +1329,11 @@
         ],
         [
           "Description",
-          "4B+G+12 Floor"
+          "4B+G+12 Floors"
         ],
         [
           "Site location",
-          "Gandhinagar"
+          "RakshaShakti Circle, Gandhinagar"
         ],
         [
           "Built up area in Sqft",
@@ -1358,7 +1358,8 @@
       ]
     },
     "date": "2026-09-15",
-    "published": false
+    "published": true,
+    "updated": "2026-12-02"
   },
   {
     "id": "legacy-3-by-oyo-hotel-nami-residency-ahmedabad",
