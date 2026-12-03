@@ -721,12 +721,12 @@
     "title": "Mediventa Hospital & College",
     "slug": "mediventa-hospital-college",
     "status": "Ongoing",
-    "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
+    "content": "<p>Medivanta Multispeciality Hospital is envisioned as a modern healthcare facility, designed to support quality patient care through thoughtfully planned spaces and efficient infrastructure. The development focuses on creating a comfortable, accessible, and well-organised healing environment.</p>",
     "category": "Hospitals",
     "tags": [],
     "images": [
       {
-        "url": "/assets/uploads/2026/09/1789452241950-phs79x-cooming_soon-G7nWOIP2Do83qQqaaLsdTaULRCSB1i.png"
+        "url": "https://5wioayot3exdrxmz.public.blob.vercel-storage.com/uploads/1796317472840-yzs4wc-Medivanta_Collage___Hospital_Site-1-Cl8L1M1ZN2KMOp2hCQixIBXk4PQAPw.webp"
       }
     ],
     "photoCaption": "",
@@ -743,7 +743,7 @@
         ],
         [
           "Description",
-          "G+5 Building"
+          "G+3 Floors"
         ],
         [
           "Site location",
@@ -767,12 +767,13 @@
         ],
         [
           "Project Duration",
-          "-"
+          "12 Months"
         ]
       ]
     },
     "date": "2026-09-15",
-    "published": false
+    "published": false,
+    "updated": "2026-12-03"
   },
   {
     "id": "mu2a16gg0c3ao",
