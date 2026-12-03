@@ -1073,17 +1073,13 @@
   },
   {
     "id": "mu2a16ggrj8x6",
-    "title": "Sadvichar : Mahila Uttkarsh Kendra",
+    "title": "Sadviachar Parivar - Beena Manoj Mahila Utkarsh Kendra",
     "slug": "sadvichar-mahila-uttkarsh-kendra",
     "status": "Ongoing",
-    "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
-    "category": "Residential",
+    "content": "<p>Beena Manoj Mahila Utkarsh Kendra is envisioned as a thoughtfully designed hospitality facility that promotes comfort, community engagement, and social well-being. The development aims to provide a welcoming and functional environment that supports meaningful interactions and community activities.</p>",
+    "category": "Commercial",
     "tags": [],
-    "images": [
-      {
-        "url": "/assets/uploads/2026/09/1789452241950-phs79x-cooming_soon-G7nWOIP2Do83qQqaaLsdTaULRCSB1i.png"
-      }
-    ],
+    "images": [],
     "photoCaption": "",
     "photoCredit": "",
     "table": {
@@ -1127,7 +1123,8 @@
       ]
     },
     "date": "2026-09-15",
-    "published": false
+    "published": false,
+    "updated": "2026-12-03"
   },
   {
     "id": "mu2a16ggtx4sh",
