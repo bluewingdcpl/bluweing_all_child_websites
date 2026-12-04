@@ -1079,7 +1079,20 @@
     "content": "<p>Beena Manoj Mahila Utkarsh Kendra is envisioned as a thoughtfully designed hospitality facility that promotes comfort, community engagement, and social well-being. The development aims to provide a welcoming and functional environment that supports meaningful interactions and community activities.</p>",
     "category": "Commercial",
     "tags": [],
-    "images": [],
+    "images": [
+      {
+        "url": "https://5wioayot3exdrxmz.public.blob.vercel-storage.com/uploads/1796353785628-5hovxj-Sadviachar_Parivar_-_Beena_Manoj_Mahila_Utkarsh_Kendra-3-pOjSR5u8jd3gfRdlwzIcr0V7kYnIf4.webp"
+      },
+      {
+        "url": "https://5wioayot3exdrxmz.public.blob.vercel-storage.com/uploads/1796353784338-e74op9-Sadviachar_Parivar_-_Beena_Manoj_Mahila_Utkarsh_Kendra-1-6VmaaM64R3b0q4VA0h44F8F5rxVFEO.webp"
+      },
+      {
+        "url": "https://5wioayot3exdrxmz.public.blob.vercel-storage.com/uploads/1796353784937-age9vz-Sadviachar_Parivar_-_Beena_Manoj_Mahila_Utkarsh_Kendra-2-G4HqeOlpYntAUTlXbb3Gj6pFfCcfub.webp"
+      },
+      {
+        "url": "https://5wioayot3exdrxmz.public.blob.vercel-storage.com/uploads/1796353786336-mqhqfu-Sadviachar_Parivar_-_Beena_Manoj_Mahila_Utkarsh_Kendra-4-7yj7wKB5R0SoFUdkH3dwPpmKimqlUL.webp"
+      }
+    ],
     "photoCaption": "",
     "photoCredit": "",
     "table": {
@@ -1094,11 +1107,11 @@
         ],
         [
           "Description",
-          "G+3 Floor"
+          "G+5 Floors"
         ],
         [
           "Site location",
-          "Sattelite"
+          "Sattelite, Ahmedabad"
         ],
         [
           "Built up area in Sqft",
@@ -1118,13 +1131,13 @@
         ],
         [
           "Project Duration",
-          "15 MONTH"
+          "15 MONTHS"
         ]
       ]
     },
     "date": "2026-09-15",
-    "published": false,
-    "updated": "2026-12-03"
+    "published": true,
+    "updated": "2026-12-04"
   },
   {
     "id": "mu2a16ggtx4sh",
