@@ -3190,7 +3190,7 @@
     "tags": [],
     "images": [
       {
-        "url": "/assets/uploads/2026/07/sadvichar-parivar-hospital-final.webp"
+        "url": "https://5wioayot3exdrxmz.public.blob.vercel-storage.com/uploads/1796355372930-gj419l-Sadvichar-Parivar-Hospital-site-1-NKPb0YO0HjV4cJTND08iQYH2msnUr1.webp"
       }
     ],
     "table": {
@@ -3201,7 +3201,7 @@
       "rows": [
         [
           "Scope of Work",
-          "Sadvichar Parivar Trust Construction Of G+4 Hospital Building"
+          "Sadvichar Parivar Trust Hospital "
         ],
         [
           "Site location",
@@ -3234,8 +3234,11 @@
       ]
     },
     "date": "2026-01-01",
-    "published": true,
-    "legacyUrl": "projects/sadvichar-parivar-hospital.html"
+    "published": false,
+    "legacyUrl": "projects/sadvichar-parivar-hospital.html",
+    "photoCaption": "",
+    "photoCredit": "",
+    "updated": "2026-12-04"
   },
   {
     "id": "legacy-saurashtra-leuva-patel-samaj-trust",
