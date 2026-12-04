@@ -1203,7 +1203,7 @@
     "title": "Shivalik- Parklane",
     "slug": "shivalik-parklane",
     "status": "Ongoing",
-    "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
+    "content": "<p>Shivalik Parklane is envisioned as a premium residential development that blends contemporary architecture with thoughtfully planned living spaces. The project aims to offer a refined lifestyle through quality construction, modern design, and comfortable urban living.</p>",
     "category": "Residential",
     "tags": [],
     "images": [
@@ -1255,7 +1255,7 @@
         ],
         [
           "Description",
-          "2B+G+13 Floor"
+          "2B+G+13UFs"
         ],
         [
           "Site location",
@@ -1279,12 +1279,12 @@
         ],
         [
           "Project Duration",
-          "18 MONTH"
+          "18 MONTHS"
         ]
       ]
     },
     "date": "2026-09-15",
-    "published": false,
+    "published": true,
     "updated": "2026-12-04"
   },
   {
