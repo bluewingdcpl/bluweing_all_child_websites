@@ -64,7 +64,13 @@
 </script>
 <!-- /layout:schema -->
 <style>.fld__opt{text-transform:none;letter-spacing:0;font-weight:400;opacity:.75}</style>
-<style>.fld__req{color:#c0392b;margin-left:3px;font-weight:600}.fld__legend{font-size:12px;color:var(--steel);margin:-12px 0 18px}</style>
+<style>.fld__req{color:#c0392b;margin-left:3px;font-weight:600}
+/* Dropdowns: same themed style as the Careers form */
+.form-light .fld select:not([name="phoneCode"]){width:100%;-webkit-appearance:none;appearance:none;padding:14px 44px 14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2334446F%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 16px center/16px;color:var(--ink);font:inherit;font-size:var(--fs-sm);cursor:pointer;transition:border-color var(--d1)}
+.form-light .fld select:not([name="phoneCode"]):focus{border-color:var(--accent);outline:none}
+.form-light .fld select:not([name="phoneCode"]):has(option[value=""]:checked){color:var(--steel-2)}
+.form-light .fld select option{background:var(--paper);color:var(--ink)}
+.form-light .fld.has-err select{border-color:var(--error)!important}.fld__legend{font-size:12px;color:var(--steel);margin:-12px 0 18px}</style>
 <style>.mq img.mq__sm{height:clamp(30px,3.1vw,42px);align-self:center}.mq img.mq__sm--shiv{height:clamp(26px,2.7vw,36px)}</style>
 </head>
 <body>
@@ -371,12 +377,12 @@
 <span class="field-err">Please enter a valid phone number.</span></div>
 </div>
 <div class="frow">
-<div class="fld"><label for="hm-pt">Project type<span class="fld__req" aria-hidden="true">*</span></label><select id="hm-pt" name="projectType" required><option value="">Select project type</option><option>Residential</option><option>Commercial</option><option>Industrial / Warehouse</option><option>Hospital / Healthcare</option><option>Hotel / Hospitality</option><option>Institutional / Educational</option><option>Other</option></select><span class="field-err">Please select a project type.</span></div>
-<div class="fld"><label for="hm-wt">Work type<span class="fld__req" aria-hidden="true">*</span></label><select id="hm-wt" name="workType" required><option value="">Select work type</option><option>Turnkey EPC (design to handover)</option><option>Core &amp; Shell / Structural Works</option><option>Infrastructure Works</option><option>Other / Not sure yet</option></select><span class="field-err">Please select a work type.</span></div>
+<div class="fld"><label for="hm-pt">Project type<span class="fld__req" aria-hidden="true">*</span></label><select data-csel id="hm-pt" name="projectType" required><option value="">Select project type</option><option>Residential</option><option>Commercial</option><option>Industrial / Warehouse</option><option>Hospital / Healthcare</option><option>Hotel / Hospitality</option><option>Institutional / Educational</option><option>Other</option></select><span class="field-err">Please select a project type.</span></div>
+<div class="fld"><label for="hm-wt">Work type<span class="fld__req" aria-hidden="true">*</span></label><select data-csel id="hm-wt" name="workType" required><option value="">Select work type</option><option>Turnkey EPC (design to handover)</option><option>Core &amp; Shell / Structural Works</option><option>Infrastructure Works</option><option>Other / Not sure yet</option></select><span class="field-err">Please select a work type.</span></div>
 </div>
 <div class="frow">
 <div class="fld"><label for="hm-loc">Project location <span class="fld__opt">(optional)</span></label><input id="hm-loc" name="location" autocomplete="address-level2" placeholder="City, e.g. Ahmedabad"></div>
-<div class="fld"><label for="hm-st">Project stage <span class="fld__opt">(optional)</span></label><select id="hm-st" name="stage"><option value="">Select stage</option><option>Planning / Feasibility</option><option>Design ready</option><option>Ready to start</option><option>Construction ongoing</option></select></div>
+<div class="fld"><label for="hm-st">Project stage <span class="fld__opt">(optional)</span></label><select data-csel id="hm-st" name="stage"><option value="">Select stage</option><option>Planning / Feasibility</option><option>Design ready</option><option>Ready to start</option><option>Construction ongoing</option></select></div>
 </div>
 <div class="fld"><label for="hm-m">Project details</label><textarea id="hm-m" name="message" placeholder="Plot area, intended use, target handover date"></textarea></div>
 <button class="btn btn--accent" type="submit">Send enquiry <svg><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></button>
@@ -464,5 +470,6 @@
   }).catch(function () {});
 })();
 </script>
+<script src="/assets/js/csel.js?v=1" defer></script>
 </body>
 </html>
