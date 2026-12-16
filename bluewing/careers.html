@@ -259,53 +259,174 @@
 </div>
 </section>
 
-<section class="strip" id="current-openings" style="scroll-margin-top:110px">
+<style>
+/* Current openings: walk-in interview + positions table (this page only) */
+.wk{background:var(--concrete)}
+.wk .head p a{color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.wk__ev{display:grid;grid-template-columns:auto 1fr 1.25fr 1.35fr;background:var(--ink);color:#fff;border-radius:var(--r);overflow:hidden;margin-bottom:clamp(28px,3vw,40px);box-shadow:0 30px 60px -36px rgba(6,21,35,.6)}
+.wk__date{background:var(--paper);color:var(--ink);text-align:center;padding:26px 34px;display:flex;flex-direction:column;justify-content:center;border-top:4px solid var(--accent-lt)}
+.wk__date b{display:block;font-size:clamp(52px,5vw,68px);line-height:.9;font-weight:700;letter-spacing:-.03em}
+.wk__date span{display:block;font-family:var(--f-mono);font-size:var(--fs-lbl);letter-spacing:.2em;text-transform:uppercase;color:var(--steel);margin-top:10px}
+.wk__date small{display:block;font-weight:600;font-size:var(--fs-sm);margin-top:4px}
+.wk__c{padding:26px 28px;border-left:1px solid rgba(255,255,255,.1)}
+.wk__c:nth-child(2){border-left:0}
+.wk__l{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:var(--fs-lbl);letter-spacing:.18em;text-transform:uppercase;color:var(--accent-lt);margin:0 0 12px}
+.wk__l svg{width:15px;height:15px}
+.wk__c p{margin:0;color:rgba(255,255,255,.82);font-size:var(--fs-sm);line-height:1.6}
+.wk__c strong{color:#fff;font-weight:600}
+.wk__big{font-size:clamp(20px,1.8vw,24px)!important;color:#fff!important;font-weight:600;line-height:1.25!important}
+.wk__c a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.wk__c ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:var(--fs-sm);color:rgba(255,255,255,.82);line-height:1.45}
+.wk__c li{position:relative;padding-left:16px}
+.wk__c li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent-lt)}
+.wk__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:16px}
+.wk__chips{display:flex;flex-wrap:wrap;gap:6px}
+.wk__chip{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:8px 11px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:border-color var(--d1),background var(--d1),color var(--d1)}
+.wk__chip span{font-size:11px;font-weight:600;padding:2px 6px;border-radius:999px;background:var(--concrete);color:var(--steel)}
+.wk__chip:hover{border-color:var(--accent)}
+.wk__chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wk__chip[aria-pressed="true"] span{background:rgba(255,255,255,.16);color:#fff}
+.wk__chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wk__key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--steel)}
+.wk__key>span{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.wk__tw{background:var(--paper);border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+.wk__t{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.wk__t thead th{background:var(--ink);color:#fff;text-align:left;font-family:var(--f-mono);font-size:var(--fs-lbl);font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:14px 18px;white-space:nowrap}
+.wk__t td,.wk__t tbody th{padding:14px 18px;border-top:1px solid var(--line-2,#e8ebf0);text-align:left;vertical-align:middle;color:var(--ink)}
+.wk__t .wk__grp th{background:var(--concrete);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:11px 18px;color:var(--ink)}
+.wk__grp span{margin-left:12px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--steel)}
+.wk__pos{font-weight:600}
+.wk__d{display:none}
+.wk__n{font-weight:700;font-size:16px;text-align:center!important}
+.wk__t thead th:nth-child(2){text-align:center}
+.wk__q{color:var(--steel)!important;max-width:34ch}
+.wk__ho,.wk__site{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.wk__ho{background:var(--ink);color:#fff}
+.wk__site{background:var(--concrete);color:var(--steel)}
+.wk__a{text-align:right!important}
+.wk__btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--accent);border-radius:var(--r);color:var(--accent);font-weight:600;font-size:13px;white-space:nowrap;transition:background var(--d1),color var(--d1)}
+.wk__btn svg{width:14px;height:14px}
+.wk__btn:hover,.wk__btn:focus-visible{background:var(--accent);color:#fff;outline:none}
+.wk__t tbody tr:not(.wk__grp):hover td,.wk__t tbody tr:not(.wk__grp):hover th{background:#f7f9fc}
+.wk__note{margin:0;padding:16px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--steel);background:#fbfcfd}
+.wk__t tbody[hidden]{display:none!important}
+.wk__note b{color:var(--ink)}
+.wk__more{margin:22px 0 0;font-size:var(--fs-sm);color:var(--steel)}
+.wk__more a{color:var(--ink);font-weight:600}
+@media (max-width:1100px){.wk__ev{grid-template-columns:auto 1fr}.wk__c:nth-child(4){border-left:0}.wk__c:nth-child(n+4){border-top:1px solid rgba(255,255,255,.1)}.wk__date{grid-row:span 2}}
+@media (max-width:760px){
+  .wk__ev{grid-template-columns:1fr}.wk__date{grid-row:auto;flex-direction:row;align-items:center;gap:16px;text-align:left;padding:20px 22px}.wk__date b{font-size:48px}.wk__date span{margin-top:0}
+  .wk__c{border-left:0!important;border-top:1px solid rgba(255,255,255,.1);padding:20px 22px}
+  .wk__tw{background:none;border:0}
+  .wk__t thead{display:none}
+  .wk__t,.wk__t tbody,.wk__t tr,.wk__t td,.wk__t th{display:block;width:100%}
+  .wk__t .wk__grp{display:none}
+  .wk__t tbody tr:not(.wk__grp){background:var(--paper);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;padding:14px 16px;display:grid;grid-template-columns:auto auto 1fr;gap:8px 18px;align-items:end}
+  .wk__chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--gutter,20px) * -1);padding:0 var(--gutter,20px) 4px;scrollbar-width:none}.wk__chips::-webkit-scrollbar{display:none}
+  .wk__key{width:100%}
+  .wk__t td,.wk__t tbody th{border:0;padding:0;background:none!important}
+  .wk__pos{grid-column:1/-2;font-size:15px;align-self:start}
+  .wk__a{grid-column:-2/-1!important;grid-row:1;justify-self:end;align-self:start}
+  .wk__d{display:block;font-family:var(--f-mono);font-size:var(--fs-lbl);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:4px}
+  .wk__t td[data-l]::before{content:attr(data-l);display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel-2);margin-bottom:3px}
+  .wk__n{text-align:left!important}
+  .wk__q{grid-column:1/-1;max-width:none}
+  .wk__btn{padding:7px 12px}
+  .wk__t td:nth-child(2){grid-row:2;grid-column:1}.wk__t td:nth-child(3){grid-row:2;grid-column:2}.wk__t td:nth-child(5){grid-row:2;grid-column:3;justify-self:end}.wk__t td.wk__q{grid-row:3}
+  .wk__note{border:1px solid var(--line);border-radius:var(--r)}
+}
+</style>
+<section class="strip wk" id="current-openings" style="scroll-margin-top:110px">
 <div class="shell">
-<div class="head rv"><div><p class="eyebrow">Current openings</p><h2>Roles open <em>right now.</em></h2></div>
-<p>Two positions we are actively hiring for. Don&rsquo;t see your fit? Send a CV regardless — we read every application.</p></div>
-<div class="jobs__g rv" id="jobs-grid">
-<div class="job">
-<span class="job__tag">Site Engineering</span>
-<h3>Site Engineer &mdash; Civil</h3>
-<p>Own setting-out, RCC works and finishing co-ordination on a live residential or industrial site in Ahmedabad. 2&ndash;5 years&rsquo; experience, reporting directly to the project manager.</p>
-<a class="btn btn--out" href="#apply-now" data-apply-role="Site Engineer — Civil">Apply for this role <svg><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a>
+<div class="head rv"><div><p class="eyebrow">Current openings</p><h2>100 openings. <em>Walk in or apply online.</em></h2></div>
+<p>We are hiring across new and existing projects in Gujarat and Goa. Meet our team at the walk-in interview, or <a href="#apply-now">apply online</a> for any position below.</p></div>
+
+<div class="wk__ev rv" id="walk-in" data-ends="2026-12-27T16:30:00+05:30">
+<div class="wk__date"><span>Walk-in interview</span><b>27</b><small>Sunday, Dec 2026</small></div>
+<div class="wk__c"><p class="wk__l"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-clock"/></svg>Time</p><p class="wk__big">9:30 AM – 4:30 PM</p><p style="margin-top:10px">Contact: <a href="tel:+918734079262">+91 87340 79262</a><br><a href="tel:+919016256450">+91 90162 56450</a></p></div>
+<div class="wk__c"><p class="wk__l"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-pin"/></svg>Venue</p><p><strong>BlueWing Design &amp; Construction Pvt. Ltd.</strong><br>3rd Floor, Mangaldeep Capital, Bhagwat Vidyapith Road, beside OWND Showroom, nr. Mahindra Service Center, opp. Gulab Residency, Science City, Sola, Ahmedabad, Gujarat – 380060</p><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mangaldeep+Capital+Science+City+Ahmedabad" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
+<div class="wk__c"><p class="wk__l"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-doc"/></svg>Please bring</p><ul><li>Latest CV</li><li>Last 3 months&rsquo; salary slips and 6 months&rsquo; bank statement</li><li>All qualification certificates</li><li>Relieving / experience letters</li><li>Latest appraisal and appointment letter with CTC structure</li><li>Aadhaar card and PAN card</li></ul></div>
 </div>
-<div class="job">
-<span class="job__tag">Quality Assurance</span>
-<h3>QA / QC Engineer</h3>
-<p>Run inspection and test plans, material approvals and third-party testing across structural stages. ISO 9001 exposure preferred; based at our Ahmedabad sites.</p>
-<a class="btn btn--out" href="#apply-now" data-apply-role="QA / QC Engineer">Apply for this role <svg><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a>
+
+<div class="wk__bar rv">
+<div class="wk__chips" role="group" aria-label="Filter openings by department">
+<button type="button" class="wk__chip" data-dept="" aria-pressed="true">All <span>100</span></button><button type="button" class="wk__chip" data-dept="Admin" aria-pressed="false">Admin <span>8</span></button><button type="button" class="wk__chip" data-dept="Billing" aria-pressed="false">Billing <span>5</span></button><button type="button" class="wk__chip" data-dept="EHS" aria-pressed="false">EHS (Safety) <span>9</span></button><button type="button" class="wk__chip" data-dept="HR" aria-pressed="false">HR <span>4</span></button><button type="button" class="wk__chip" data-dept="MEPF" aria-pressed="false">MEPF <span>5</span></button><button type="button" class="wk__chip" data-dept="P&amp;M" aria-pressed="false">Plant &amp; Machinery <span>3</span></button><button type="button" class="wk__chip" data-dept="Planning" aria-pressed="false">Planning <span>8</span></button><button type="button" class="wk__chip" data-dept="Projects" aria-pressed="false">Projects <span>40</span></button><button type="button" class="wk__chip" data-dept="QA/QC" aria-pressed="false">QA / QC <span>16</span></button><button type="button" class="wk__chip" data-dept="Tender" aria-pressed="false">Tender <span>2</span></button>
 </div>
+<div class="wk__key"><span><span class="wk__ho">Head office</span> Ahmedabad</span><span><span class="wk__site">Project sites</span> Gujarat &amp; Goa</span></div>
 </div>
+
+<div class="wk__tw rv">
+<table class="wk__t">
+<caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Open positions by department, with number of openings, experience, qualification and location</caption>
+<thead><tr><th scope="col">Position</th><th scope="col">Openings</th><th scope="col">Experience</th><th scope="col">Qualification</th><th scope="col">Based at</th><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Apply</span></th></tr></thead>
+<tbody data-dept="Admin"><tr class="wk__grp"><th colspan="6" scope="colgroup">Admin<span>8 openings</span></th></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">Admin</span>Senior Officer</th><td class="wk__n" data-l="Openings">5</td><td data-l="Experience">5–10 yrs</td><td class="wk__q" data-l="Qualification">Any Graduate / MBA-HR</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Admin" data-apply-pos="Admin — Senior Officer">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">Admin</span>Manager</th><td class="wk__n" data-l="Openings">3</td><td data-l="Experience">15–18 yrs</td><td class="wk__q" data-l="Qualification">Any Graduate / MBA-HR</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Admin" data-apply-pos="Admin — Manager">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+</tbody>
+<tbody data-dept="Billing"><tr class="wk__grp"><th colspan="6" scope="colgroup">Billing<span>5 openings</span></th></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">Billing</span>Senior Engineer</th><td class="wk__n" data-l="Openings">5</td><td data-l="Experience">5–10 yrs</td><td class="wk__q" data-l="Qualification">Diploma / B.E / B.Tech – Civil</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Quantity surveying" data-apply-pos="Billing — Senior Engineer">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+</tbody>
+<tbody data-dept="EHS"><tr class="wk__grp"><th colspan="6" scope="colgroup">EHS (Safety)<span>9 openings</span></th></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">EHS (Safety)</span>Jr. Officer / Officer</th><td class="wk__n" data-l="Openings">5</td><td data-l="Experience">2–5 yrs</td><td class="wk__q" data-l="Qualification">Any Graduate + PG/Dip. in Industrial Safety</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Safety" data-apply-pos="EHS (Safety) — Jr. Officer / Officer">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">EHS (Safety)</span>Manager</th><td class="wk__n" data-l="Openings">4</td><td data-l="Experience">15–18 yrs</td><td class="wk__q" data-l="Qualification">Any Graduate + PG/Dip. in Industrial Safety</td><td data-l="Based at"><span class="wk__ho">Head office</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Safety" data-apply-pos="EHS (Safety) — Manager">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+</tbody>
+<tbody data-dept="HR"><tr class="wk__grp"><th colspan="6" scope="colgroup">HR<span>4 openings</span></th></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">HR</span>Executive / Sr. Executive</th><td class="wk__n" data-l="Openings">2</td><td data-l="Experience">4–10 yrs</td><td class="wk__q" data-l="Qualification">Any Graduate / MBA / PGDM / MSW-HR</td><td data-l="Based at"><span class="wk__ho">Head office</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="HR" data-apply-pos="HR — Executive / Sr. Executive">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">HR</span>Management Trainee</th><td class="wk__n" data-l="Openings">2</td><td data-l="Experience">0–1 yrs</td><td class="wk__q" data-l="Qualification">Any Graduate / MBA / PGDM / MSW-HR</td><td data-l="Based at"><span class="wk__ho">Head office</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="HR" data-apply-pos="HR — Management Trainee">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+</tbody>
+<tbody data-dept="MEPF"><tr class="wk__grp"><th colspan="6" scope="colgroup">MEPF<span>5 openings</span></th></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">MEPF</span>Senior Engineer</th><td class="wk__n" data-l="Openings">5</td><td data-l="Experience">5–10 yrs</td><td class="wk__q" data-l="Qualification">Diploma / B.E / B.Tech – Electrical / Mechanical</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="MEPF" data-apply-pos="MEPF — Senior Engineer">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+</tbody>
+<tbody data-dept="P&amp;M"><tr class="wk__grp"><th colspan="6" scope="colgroup">Plant &amp; Machinery<span>3 openings</span></th></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">Plant &amp; Machinery</span>Senior Supervisor</th><td class="wk__n" data-l="Openings">3</td><td data-l="Experience">5–10 yrs</td><td class="wk__q" data-l="Qualification">ITI or Diploma in Mech. or relevant</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Plant &amp; machinery" data-apply-pos="Plant &amp; Machinery — Senior Supervisor">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+</tbody>
+<tbody data-dept="Planning"><tr class="wk__grp"><th colspan="6" scope="colgroup">Planning<span>8 openings</span></th></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">Planning</span>Senior Engineer</th><td class="wk__n" data-l="Openings">5</td><td data-l="Experience">5–10 yrs</td><td class="wk__q" data-l="Qualification">B.E / B.Tech / M.E / M.Tech – Civil</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Project &amp; planning" data-apply-pos="Planning — Senior Engineer">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">Planning</span>Management Trainee</th><td class="wk__n" data-l="Openings">3</td><td data-l="Experience">0–1 yrs</td><td class="wk__q" data-l="Qualification">B.E / B.Tech / M.E / M.Tech – Civil</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Project &amp; planning" data-apply-pos="Planning — Management Trainee">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+</tbody>
+<tbody data-dept="Projects"><tr class="wk__grp"><th colspan="6" scope="colgroup">Projects<span>40 openings</span></th></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">Projects</span>Supervisor</th><td class="wk__n" data-l="Openings">10</td><td data-l="Experience">5–10 yrs</td><td class="wk__q" data-l="Qualification">Any Graduate / Diploma / ITI in Civil</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Site engineering" data-apply-pos="Projects — Supervisor">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">Projects</span>Junior / Assistant / Senior Engineers</th><td class="wk__n" data-l="Openings">15</td><td data-l="Experience">2–10 yrs</td><td class="wk__q" data-l="Qualification">Diploma / B.E / B.Tech – Civil</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Site engineering" data-apply-pos="Projects — Junior / Assistant / Senior Engineers">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">Projects</span>Asst. Manager / Dy. Manager</th><td class="wk__n" data-l="Openings">5</td><td data-l="Experience">10–15 yrs</td><td class="wk__q" data-l="Qualification">B.E / B.Tech / M.E / M.Tech – Civil</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Project &amp; planning" data-apply-pos="Projects — Asst. Manager / Dy. Manager">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">Projects</span>Manager / Sr. Manager</th><td class="wk__n" data-l="Openings">5</td><td data-l="Experience">15–20 yrs</td><td class="wk__q" data-l="Qualification">B.E / B.Tech / M.E / M.Tech – Civil</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Project &amp; planning" data-apply-pos="Projects — Manager / Sr. Manager">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">Projects</span>AGM / DGM</th><td class="wk__n" data-l="Openings">5</td><td data-l="Experience">20–25 yrs</td><td class="wk__q" data-l="Qualification">B.E / B.Tech / M.E / M.Tech – Civil</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Project &amp; planning" data-apply-pos="Projects — AGM / DGM">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+</tbody>
+<tbody data-dept="QA/QC"><tr class="wk__grp"><th colspan="6" scope="colgroup">QA / QC<span>16 openings</span></th></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">QA / QC</span>Manager / Sr. Manager</th><td class="wk__n" data-l="Openings">1</td><td data-l="Experience">12–15 yrs</td><td class="wk__q" data-l="Qualification">B.E / B.Tech / M.E / M.Tech – Civil</td><td data-l="Based at"><span class="wk__ho">Head office</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="QA / QC" data-apply-pos="QA / QC — Manager / Sr. Manager">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">QA / QC</span>J.E. / A.E. / S.E.</th><td class="wk__n" data-l="Openings">15</td><td data-l="Experience">2–10 yrs</td><td class="wk__q" data-l="Qualification">Diploma / B.E / B.Tech – Civil</td><td data-l="Based at"><span class="wk__site">Project sites</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="QA / QC" data-apply-pos="QA / QC — J.E. / A.E. / S.E.">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+</tbody>
+<tbody data-dept="Tender"><tr class="wk__grp"><th colspan="6" scope="colgroup">Tender<span>2 openings</span></th></tr>
+<tr><th scope="row" class="wk__pos"><span class="wk__d">Tender</span>Quantity Surveyor (Rate Analysis)</th><td class="wk__n" data-l="Openings">2</td><td data-l="Experience">5–8 yrs</td><td class="wk__q" data-l="Qualification">B.E / B.Tech / M.E / M.Tech – Civil</td><td data-l="Based at"><span class="wk__ho">Head office</span></td><td class="wk__a"><a href="#apply-now" class="wk__btn" data-apply-role="Quantity surveying" data-apply-pos="Tender — Quantity Surveyor (Rate Analysis)">Apply<svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a></td></tr>
+</tbody>
+</table>
+<p class="wk__note"><b>Note:</b> For all positions, experience of high-rise buildings (residential / commercial), airports, universities, hotels or hospitals is a must.</p>
+</div>
+
+<p class="wk__more rv">Can&rsquo;t attend? Email your latest resume to&nbsp;<a href="mailto:career@bluewingconstruction.com">career@bluewingconstruction.com</a>&nbsp;or use the&nbsp;<a href="#apply-now">online application form</a>.</p>
+
 <script>
 (function(){
-  var grid = document.getElementById('jobs-grid');
-  if (!grid) return;
-  fetch('/api/careers', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : []; }).then(function(jobs){
-    if (!Array.isArray(jobs) || !jobs.length) return;
-    var active = jobs.filter(function(j){ return j.active !== false; });
-    if (!active.length) return;
-    grid.innerHTML = active.map(function(j){
-      return '<div class="job">' +
-        '<span class="job__tag">' + escapeHtml(j.tag || j.type || '') + '</span>' +
-        '<h3>' + escapeHtml(j.title || '') + '</h3>' +
-        '<p>' + (j.description || '') + '</p>' +
-        '<a class="btn btn--out" href="#apply-now" data-apply-role="' + escapeHtml(j.title || '') + '">Apply for this role <svg><use href="/assets/icons.svg?v=a382eb3b#i-arr"/></svg></a>' +
-        '</div>';
-    }).join('');
-  }).catch(function(){});
-  function escapeHtml(s){
-    return String(s).replace(/[&<>"']/g, function(c){
-      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
-    });
-  }
-  grid.addEventListener('click', function(e){
+  var sec = document.getElementById('current-openings');
+  if (!sec) return;
+  // The walk-in details hide themselves once the interview day is over; the table stays.
+  var ev = document.getElementById('walk-in');
+  if (ev && Date.now() > Date.parse(ev.getAttribute('data-ends'))) ev.hidden = true;
+  var chips = sec.querySelectorAll('.wk__chip'), groups = sec.querySelectorAll('.wk__t tbody');
+  sec.querySelector('.wk__chips').addEventListener('click', function(e){
+    var c = e.target.closest('.wk__chip'); if (!c) return;
+    var d = c.getAttribute('data-dept');
+    chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+    groups.forEach(function(g){ g.hidden = !!d && g.getAttribute('data-dept') !== d; });
+  });
+  sec.addEventListener('click', function(e){
     var btn = e.target.closest('[data-apply-role]');
     if (!btn) return;
     e.preventDefault();
-    var role = btn.getAttribute('data-apply-role');
+    var role = btn.getAttribute('data-apply-role'), pos = btn.getAttribute('data-apply-pos');
     if (window.__bwSetApplyRole) window.__bwSetApplyRole(role);
     else window.__bwPendingRole = role;
+    var msg = document.getElementById('ja-message');
+    if (msg && pos && (!msg.value.trim() || /^Applying for: /.test(msg.value))) msg.value = 'Applying for: ' + pos;
     var target = document.getElementById('apply-now') || document.getElementById('job-application-form');
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -383,7 +504,7 @@
 </div>
 <div class="frow">
 <div class="fld"><label for="ja-role-btn" id="ja-role-lbl">Apply for<span class="fld__req" aria-hidden="true">*</span></label>
-<select id="ja-role" name="applyFor" required class="csel__native" tabindex="-1" aria-hidden="true"><option value="">Select Role</option><option>Project &amp; planning</option><option>Site engineering</option><option>QA / QC</option><option>Safety</option><option>Quantity surveying</option></select><div class="csel" id="ja-role-ui"><button type="button" class="csel__btn" id="ja-role-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ja-role-lbl ja-role-btn"><span class="csel__val is-ph">Select Role</span><svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-chev"/></svg></button><ul class="csel__list" role="listbox" tabindex="-1" aria-labelledby="ja-role-lbl" hidden></ul></div>
+<select id="ja-role" name="applyFor" required class="csel__native" tabindex="-1" aria-hidden="true"><option value="">Select Role</option><option>Project &amp; planning</option><option>Site engineering</option><option>QA / QC</option><option>Safety</option><option>Quantity surveying</option><option>Admin</option><option>HR</option><option>MEPF</option><option>Plant &amp; machinery</option></select><div class="csel" id="ja-role-ui"><button type="button" class="csel__btn" id="ja-role-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ja-role-lbl ja-role-btn"><span class="csel__val is-ph">Select Role</span><svg aria-hidden="true"><use href="/assets/icons.svg?v=a382eb3b#i-chev"/></svg></button><ul class="csel__list" role="listbox" tabindex="-1" aria-labelledby="ja-role-lbl" hidden></ul></div>
 <span class="field-err">Please select a role.</span></div>
 <div class="fld"><label for="ja-exp">Total experience<span class="fld__req" aria-hidden="true">*</span></label><select data-csel id="ja-exp" name="experience" required><option value="">Select experience</option><option>Fresher (0–1 year)</option><option>1–3 years</option><option>3–5 years</option><option>5–10 years</option><option>10–15 years</option><option>15+ years</option></select><span class="field-err">Please select your experience.</span></div>
 </div>
