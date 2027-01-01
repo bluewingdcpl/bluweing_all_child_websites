@@ -1,0 +1,84 @@
+/* BlueWing mascot (from 1 Jan 2027). Used on: Home enquiry, About "How we work",
+   Careers hero + Apply now, Safety "Zero-harm intent", Contact hero.
+   Markup: .mzs > .mzs__disc + img.mzs__img + .mzs__tag */
+
+/* ---------- Mascot stage ---------- */
+.mzs{--h:460px;--disc:78%;position:relative;display:flex;justify-content:center;align-items:flex-end;height:var(--h);isolation:isolate}
+.mzs__img{position:relative;z-index:2;display:block;height:100%;width:auto;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 18px 18px rgba(6,21,35,.18))}
+/* lime disc behind the upper body */
+.mzs__disc{position:absolute;z-index:0;left:50%;top:6%;width:auto;height:var(--disc);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#eef6d8 0 58%,#e1efbc 58.2% 100%);box-shadow:0 0 0 14px rgba(166,206,57,.14)}
+/* ground shadow under the boots */
+.mzs::after{content:"";position:absolute;z-index:1;left:50%;bottom:-8px;width:56%;height:22px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(6,21,35,.26),transparent)}
+/* speech tag */
+.mzs__tag{position:absolute;z-index:3;top:4%;right:-6%;max-width:210px;padding:11px 15px;border-radius:14px 14px 14px 4px;
+  background:#A6CE39;color:#061523;font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 14px 28px -12px rgba(6,21,35,.45)}
+.mzs__tag:empty{display:none}
+.mzs__tag b{font-weight:700}
+/* on dark sections */
+.ph--mz .mzs__disc,.apf .mzs__disc{background:radial-gradient(circle at 50% 45%,rgba(166,206,57,.30) 0 40%,rgba(166,206,57,.10) 62%,rgba(166,206,57,0) 71%);box-shadow:none;height:calc(var(--disc) + 14%);top:-2%}
+.ph--mz .mzs::after,.apf .mzs::after{background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+
+/* ---------- Page heroes: Careers, Contact ---------- */
+.ph--mz{position:relative;overflow:hidden;min-height:560px;display:flex;flex-direction:column;justify-content:center}
+.ph--mz .ph__in{z-index:2;padding-right:min(40%,520px)}
+.ph--mz .mzs--hero{--h:480px;position:absolute;bottom:0;right:max(var(--gut,24px),calc((100% - var(--shell,1320px))/2 + var(--gut,24px) + 20px));width:420px}
+.ph--mz .mzs--hero::after{bottom:-12px}
+.ph--mz .mzs__tag{right:auto;left:-28%;top:14%;border-radius:14px 14px 4px 14px}
+
+/* ---------- Home "Start a project" ---------- */
+.mzs--enq{--h:480px;margin:44px 0 0;width:min(100%,460px)}
+.mzs--enq .mzs__tag{right:-4%;top:10%}
+
+/* ---------- About "How we work": mascot tile + 6 cards ---------- */
+.vals__g--mz{grid-template-columns:minmax(260px,1.05fr) repeat(3,1fr)}
+.val--mz{grid-row:span 2;position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:var(--r);padding:34px 30px 0;
+  background:linear-gradient(180deg,#0b2545 0%,#061523 100%);color:#fff}
+.val--mz::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px}
+.val--mz__k{position:relative;margin:0 0 10px;font-family:var(--f-mono);font-size:var(--fs-lbl);letter-spacing:.2em;text-transform:uppercase;color:#A6CE39}
+.val--mz__t{position:relative;margin:0;font-size:clamp(20px,1.7vw,24px);font-weight:600;line-height:1.25;color:#fff;max-width:14ch}
+.val--mz .mzs--vals{--h:380px;margin-top:auto;padding-top:20px}
+.val--mz .mzs::after{bottom:-6px;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+.val--mz .mzs__disc{background:radial-gradient(circle at 50% 45%,rgba(166,206,57,.32) 0 40%,rgba(166,206,57,.10) 62%,rgba(166,206,57,0) 71%);box-shadow:none;height:92%;top:2%}
+
+/* ---------- Careers "Apply now" ---------- */
+.mzs--apply{--h:420px;--disc:84%;margin:48px 0 0;width:min(100%,440px)}
+.mzs--apply .mzs__tag{right:-12%;top:8%}
+
+/* ---------- Safety "Zero-harm intent" ---------- */
+.mzs--safety{--h:440px;--disc:70%;margin:40px 0 0;width:min(100%,420px)}
+.mzs--safety .mzs__tag{right:4%;top:8%}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1200px){
+  .vals__g--mz{grid-template-columns:repeat(3,1fr)}
+  .val--mz{grid-row:auto;grid-column:1/-1;flex-direction:row;align-items:center;gap:30px;padding:28px 34px 0;min-height:300px}
+  .val--mz>p{align-self:center;margin-bottom:28px}
+  .val--mz .mzs--vals{--h:300px;margin:0 0 0 auto;padding:0;width:300px}
+}
+@media (max-width:1100px){
+  .ph--mz .mzs--hero{--h:400px;width:340px}
+  .ph--mz .ph__in{padding-right:min(42%,380px)}
+}
+@media (max-width:900px){
+  .vals__g--mz{grid-template-columns:1fr 1fr}
+  .mzs--enq,.mzs--apply,.mzs--safety{--h:340px;margin-inline:auto}
+}
+@media (max-width:760px){
+  .ph--mz{min-height:0;display:block}
+  .ph--mz .ph__in{padding-right:var(--gut,20px)}
+  .ph--mz .mzs--hero{--h:300px;position:relative;right:auto;margin:28px auto 0;width:min(100%,320px)}
+  .ph--mz .mzs__tag{left:auto;right:-2%;top:6%;border-radius:14px 14px 14px 4px;max-width:170px;font-size:13px}
+  .vals__g--mz{grid-template-columns:1fr}
+  .val--mz{flex-direction:column;align-items:flex-start;padding:28px 24px 0}
+  .val--mz .mzs--vals{--h:300px;margin:12px auto 0}
+  .mzs__tag{font-size:13px;max-width:150px}
+  /* phones: mascot to the left, tag in the top-right corner so it never covers the face */
+  .mzs--hero,.mzs--enq,.mzs--apply,.mzs--safety{justify-content:flex-start;padding-left:4%}
+  .mzs--hero .mzs__disc,.mzs--enq .mzs__disc,.mzs--apply .mzs__disc,.mzs--safety .mzs__disc{left:40%}
+  .mzs--hero::after,.mzs--enq::after,.mzs--apply::after,.mzs--safety::after{left:38%}
+  .ph--mz .mzs__tag,.mzs--enq .mzs__tag,.mzs--apply .mzs__tag,.mzs--safety .mzs__tag{right:0;left:auto;top:0;border-radius:14px 14px 14px 4px}
+}

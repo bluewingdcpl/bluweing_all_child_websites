@@ -1,0 +1,54 @@
+/* BlueWing 2027 theme (from 1 Jan 2027): navy stays the main colour, lime #A6CE39 is the new accent.
+   Loaded after bluewing.css on every page. */
+:root{
+  --lime:#A6CE39; --lime-600:#8DB22B; --lime-a20:rgba(166,206,57,.22);
+  --accent-lt:#A6CE39;          /* accent on dark sections becomes lime */
+  --btn:#A6CE39; --btn-600:#8DB22B;
+}
+/* Buttons: lime with navy text */
+.btn--accent{background:var(--lime)!important;color:#061523!important}
+.btn--accent:hover{background:var(--lime-600)!important}
+.btn--accent svg{color:#061523}
+/* Lime marker line before every section label */
+.eyebrow::before{background:var(--lime)!important;height:2px;width:30px}
+/* Highlighted heading words: lime on dark, navy with lime underline on light */
+.hero em,.gw em,.pr h2 em,.cta h2 em,.stats em{color:var(--lime)!important}
+.head h2 em,.abt h2 em,.svc h2 em,.dwg-wrap h2 em{color:#34446F!important;
+  background:linear-gradient(transparent 68%,var(--lime-a20) 68%,var(--lime-a20) 94%,transparent 94%)}
+/* Header: thin lime rule, Contact Us button in lime */
+.hdr{box-shadow:inset 0 -3px 0 var(--lime)}
+.hdr__cta{background:var(--lime)!important;color:#061523!important;border-color:var(--lime)!important}
+/* Numbers: the + / Cr. units in lime */
+.stats .u,.stats__n .u,.stats__n span{color:var(--lime)!important}
+.stats__c{border-top:3px solid var(--lime)}
+/* Project status badges and card arrows */
+.pj__st--on{background:var(--lime)!important;color:#061523!important}
+.pj:hover h3{color:#34446F}
+.pj__b svg{color:var(--lime-600)}
+/* Group company boxes on the home page */
+.gw__ld{border-top-color:var(--lime)!important}
+/* Footer: lime rule on top, lime hover */
+.ftr{border-top:4px solid var(--lime)}
+.ftr a:hover{color:var(--lime-600)!important}
+/* Form focus */
+.form-light input:focus,.form-light select:focus,.form-light textarea:focus{border-color:var(--lime-600)!important;box-shadow:0 0 0 3px var(--lime-a20)}
+.fld__req{color:#c0392b}
+/* dark sections: highlighted words simply lime */
+.pr .head h2 em,.cta .head h2 em,.gw .head h2 em{color:var(--lime)!important;background:none!important}
+/* Hero photo: BlueWing site at work (crane, basement, crew) behind a navy overlay */
+.gw{background:var(--ink)}
+/* photo sits only behind the headline area (the .gw block also holds the company cards) */
+.gw__in{position:relative;z-index:0}
+.gw__in::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,21,35,.80) 0%,rgba(6,21,35,.62) 50%,rgba(6,21,35,.86) 100%),url(/assets/uploads/2027/01/hero-site-crane-2200.webp) center 40%/cover no-repeat}
+.gw__in{padding-block:clamp(96px,10vw,150px) clamp(60px,6vw,90px)}
+.gw h1{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+/* Inner pages: page hero, cards and forms */
+.ph em,.apf__txt h2 em,.life h2 em{color:var(--lime)!important;background:none!important}
+.ph{border-bottom:4px solid var(--lime)}
+.apf__card{border-top-color:var(--lime)!important}
+.csel__list{border-top-color:var(--lime)!important}
+.csel__opt[aria-selected="true"]::after{background:var(--lime)!important}
+.form-light button[type="submit"],.btn--solid{background:var(--lime)!important;color:#061523!important;border-color:var(--lime)!important}
+.val__n,.vals .ic svg,.abt .ic svg{color:var(--lime-600)!important}
+@media (max-width:760px){.gw__in::before{background-image:linear-gradient(180deg,rgba(6,21,35,.82) 0%,rgba(6,21,35,.66) 50%,rgba(6,21,35,.88) 100%),url(/assets/uploads/2027/01/hero-site-crane-1200.webp);background-position:0 0,38% 50%}}
